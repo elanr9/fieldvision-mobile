@@ -7,6 +7,7 @@ import {
   TouchableOpacity,
   RefreshControl,
   ActivityIndicator,
+  Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -113,6 +114,17 @@ export default function Dashboard() {
           {new Date(item.created_at).toLocaleDateString()}
         </Text>
       </View>
+      {item.status === 'ready_for_payment' && (
+        <TouchableOpacity
+          style={styles.payButton}
+          onPress={() => {
+            const paymentUrl = `${process.env.EXPO_PUBLIC_WEBSITE_URL}/payment?projectId=${item.id}`;
+            Linking.openURL(paymentUrl);
+          }}
+        >
+          <Text style={styles.payButtonText}>Pay Now</Text>
+        </TouchableOpacity>
+      )}
     </TouchableOpacity>
   );
 
@@ -263,6 +275,19 @@ const styles = StyleSheet.create({
   dateText: {
     fontSize: 12,
     color: '#666',
+  },
+  payButton: {
+    backgroundColor: '#3B82F6',
+    paddingVertical: 12,
+    paddingHorizontal: 16,
+    borderRadius: 8,
+    marginTop: 12,
+    alignItems: 'center',
+  },
+  payButtonText: {
+    color: '#fff',
+    fontSize: 14,
+    fontWeight: '600',
   },
   emptyContainer: {
     flex: 1,
